@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太和清音 - 传统音乐的现代化传承</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#9E2A2B',
+                        secondary: '#E6B89C',
+                        accent: '#FFD700',
+                        dark: '#2D2A32',
+                        light: '#F9F4EF'
+                    },
+                    fontFamily: {
+                        serif: ['Noto Serif SC', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .transition-transform {
+                transition-property: transform;
+                transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                transition-duration: 300ms;
+            }
+          .hover-scale {
+  transition: all 300ms;
+}
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+            .card-shadow {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+        }
+    </style>
+</head>
+    <body class="bg-light font-sans text-dark">
+        <!-- 导航栏 -->
+        <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <a href="#" class="flex items-center space-x-2">
+                    <span class="text-primary text-3xl"><i class="fa fa-music"></i></span>
+                  <a href="1.html" class="text-2xl font-serif font-bold text-white text-shadow transform -translate-x-80">太和清音</a>
+                </a>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="1.html" class="text-black hover:text-accent transition-colors duration-300 font-medium">首页</a>
+                    <a href="音乐库.html" class="text-black hover:text-accent transition-colors duration-300 font-medium">音乐库</a>
+                    <a href="#news" class="text-black hover:text-accent transition-colors duration-300 font-medium">资讯</a>
+                    <a href="#upload" class="text-black hover:text-accent transition-colors duration-300 font-medium">上传音乐</a>
+                    <a href="#about" class="text-black hover:text-accent transition-colors duration-300 font-medium">关于我们</a>
+                    <a href="登录注册页面.html" class="text-black hover:text-accent transition-colors duration-300 font-medium">登录/注册</a>
+        
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-white text-2xl focus:outline-none">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-dark bg-opacity-95 hidden">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="1.html" class="text-black hover:text-accent transition-colors duration-300 py-2 border-b border-gray-700">首页</a>
+                <a href="音乐库.html" class="text-black hover:text-accent transition-colors duration-300 py-2 border-b border-gray-700">音乐库</a>
+                <a href="#news" class="text-black hover:text-accent transition-colors duration-300 py-2 border-b border-gray-700">资讯</a>
+                <a href="#upload" class="text-black hover:text-accent transition-colors duration-300 py-2 border-b border-gray-700">上传音乐</a>
+                <a href="#about" class="text-black hover:text-accent transition-colors duration-300 py-2">关于我们</a>
+            </div>
+        </div>
+    </header>
+
+<section id="news" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-serif font-bold text-dark mb-4">太和清音资讯</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">了解最新的太和清音保护、传承与创新动态</p>
+                <div class="w-20 h-1 bg-primary mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 资讯卡片1 -->
+                <article class="bg-light rounded-xl overflow-hidden card-shadow hover-scale">
+                    <div class="relative h-48">
+                        <img src="C:\Users\L\Desktop\taihe-qingyin-music-website\太和清音\完整\图片\资讯02.jpg" alt="太和清音传承讲演活动" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-primary text-white text-xs py-1 px-3 rounded-full">
+                            活动报道
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span><i class="fa fa-calendar mr-1"></i> 2023-05-18</span>
+                            <span class="mx-2">•</span>
+                            <span><i class="fa fa-eye mr-1"></i> 328</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">“太和清音”传承讲演活动在安徽艺术学院举行</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">5月17日下午，省级非遗“太和清音”传承讲演活动在安徽艺术学院顺利举办。活动由安徽艺术学院音乐...</p>
+                        <a href="http://ah.anhuinews.com/kjyww/202305/t20230518_6865976.html" class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-300">
+                            阅读全文 <i class="fa fa-angle-right ml-2"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- 资讯卡片2 -->
+                <article class="bg-light rounded-xl overflow-hidden card-shadow hover-scale">
+                    <div class="relative h-48">
+                        <img src="C:\Users\L\Desktop\taihe-qingyin-music-website\太和清音\完整\图片\资讯01.jpeg" alt="太和清音进校园活动" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-primary text-white text-xs py-1 px-3 rounded-full">
+                            教育传承
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span><i class="fa fa-calendar mr-1"></i> 2021-11-25</span>
+                            <span class="mx-2">•</span>
+                            <span><i class="fa fa-eye mr-1"></i> 256</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">非物质文化遗产丨太和清音，一曲悠悠七百年</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">如果你不知道太和清音，就等于不知道太和。”这是一位名作家的话，也是太和人喜欢挂在嘴边的口头语清音，一种古老的艺术形式如今，饱经沧桑七百年，依旧保持着少女般的腔调温婉地唱着时代的变迁...</p>
+                        <a href="https://www.sohu.com/a/503490531_121119269" class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-300">
+                            阅读全文 <i class="fa fa-angle-right ml-2"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- 资讯卡片3 -->
+                <article class="bg-light rounded-xl overflow-hidden card-shadow hover-scale">
+                    <div class="relative h-48">
+                        <img src="C:\Users\L\Desktop\taihe-qingyin-music-website\太和清音\完整\图片\资讯03.webp" alt="安师大相关报道01" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-primary text-white text-xs py-1 px-3 rounded-full">
+                            暑实新闻
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <span><i class="fa fa-calendar mr-1"></i> 2025-07-7</span>
+                            <span class="mx-2">•</span>
+                            <span><i class="fa fa-eye mr-1"></i> 250</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">传承非遗薪火｜安师大学子携手清音老艺人共续非遗之华章</h3>
+                        <p class="text-gray-600 mb-4 line-clamp-3">踏入太和清音传习所，首先映入眼帘的是墙上一幅幅珍贵的剧照和老艺术家们的简介。这些历史的印记，诉说着太和清音的辉煌过往，让调研团队的成员们仿佛穿越时空，看到了清音艺术在岁月长河中熠熠生辉...</p>
+                        <a href="https://mp.weixin.qq.com/s/s6kBDoByVb2YacsR2XXilg" class="inline-flex items-center text-primary font-medium hover:text-primary/80 transition-colors duration-300">
+                            阅读全文 <i class="fa fa-angle-right ml-2"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="更多资讯.html" class="inline-block bg-white border border-primary text-primary hover:bg-primary hover:text-white font-medium py-3 px-8 rounded-full transition-all duration-300 hover-scale">
+                    查看更多资讯
+                </a>
+            </div>
+        </div>
+    </section>
+    </body>
+</html>

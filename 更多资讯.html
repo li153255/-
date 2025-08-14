@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>太和清音 - 传统音乐的现代化传承</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#9E2A2B',
+                        secondary: '#E6B89C',
+                        accent: '#FFD700',
+                        dark: '#2D2A32',
+                        light: '#F9F4EF'
+                    },
+                    fontFamily: {
+                        serif: ['Noto Serif SC', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .transition-transform {
+                transition-property: transform;
+                transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+                transition-duration: 300ms;
+            }
+          .hover-scale {
+  transition: all 300ms;
+}
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+            .card-shadow {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+        }
+     body,h3,ul {
+            margin: 0 px;
+            padding: 0px;
+
+        }
+
+        .news {
+            width: 360px;
+            
+            margin: 50px auto 0px;
+            border: 1px solid #ddd;
+            padding: 15px;
+        }
+
+        .news h3 {
+        
+            font-size:20px;
+            margin-bottom: 20px;
+        }
+        .news ul {
+            list-style: none;
+        }
+        .news ul li {
+            height: 30px;
+            line-height: 30px;
+            font-size: 16px;
+        }
+        .news ul li a {
+            color: #333;
+            text-decoration: none;
+        }
+        .news ul li a:hover {
+            color: #f00;
+        }
+        .news ul li a span {
+            
+            margin-right: 10px;
+            font-weight: bold;
+
+        }
+        .news ul li a span.col1 {
+            color: #f00;
+        }
+        .news ul li a span.col2 {
+            color: rgb(151, 20, 20);
+        }
+        .news ul li a span.col3 {
+            color: rgb(187, 92, 32);
+        }
+    </style>
+</head>
+    <body class="bg-light font-sans text-dark">
+        <!-- 导航栏 -->
+        <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <a href="#" class="flex items-center space-x-2">
+                    <span class="text-primary text-3xl"><i class="fa fa-music"></i></span>
+                   <a href="1.html" class="text-2xl font-serif font-bold text-white text-shadow transform -translate-x-80">太和清音</a>
+                </a>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="1.html" class="text-white hover:text-accent transition-colors duration-300 font-medium">首页</a>
+                    <a href="音乐库.html" class="text-white hover:text-accent transition-colors duration-300 font-medium">音乐库</a>
+                    <a href="#news" class="text-white hover:text-accent transition-colors duration-300 font-medium">资讯</a>
+                    <a href="#upload" class="text-white hover:text-accent transition-colors duration-300 font-medium">上传音乐</a>
+                    <a href="#about" class="text-white hover:text-accent transition-colors duration-300 font-medium">关于我们</a>
+                    <a href="登录注册页面.html" class="text-white hover:text-accent transition-colors duration-300 font-medium">登录/注册</a>
+        
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-white text-2xl focus:outline-none">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden bg-dark bg-opacity-95 hidden">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-white hover:text-accent transition-colors duration-300 py-2 border-b border-gray-700">首页</a>
+                <a href="#music" class="text-white hover:text-accent transition-colors duration-300 py-2 border-b border-gray-700">音乐库</a>
+                <a href="#news" class="text-white hover:text-accent transition-colors duration-300 py-2 border-b border-gray-700">资讯</a>
+                <a href="#upload" class="text-white hover:text-accent transition-colors duration-300 py-2 border-b border-gray-700">上传音乐</a>
+                <a href="#about" class="text-white hover:text-accent transition-colors duration-300 py-2">关于我们</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主区域 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+           <img src="C:\Users\L\Desktop\taihe-qingyin-music-website\太和清音\完整\图片\主页面01.png" alt="传统音乐表演场景" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark bg-opacity-60"></div>
+        </div>
+        
+       <div class="news relative z-10">
+
+        <h3>百度新闻热播</h3>
+        <ul>
+            <li><a href="https://www.baidu.com/s?wd=%E4%B8%AD%E7%BE%8E%E5%86%8D%E6%AC%A1%E6%9A%82%E5%81%9C%E5%AE%9E%E6%96%BD%E7%9B%B8%E4%BA%9224%25%E5%85%B3%E7%A8%8E90%E5%A4%A9&tn=baidutop10&rsv_idx=2&usm=2&ie=utf-8&rsv_pq=b028bce500ca07e2&oq=%E4%B8%AD%E7%BE%8E%E5%86%8D%E6%AC%A1%E6%9A%82%E5%81%9C%E5%AE%9E%E6%96%BD%E7%9B%B8%E4%BA%9224%25%E5%85%B3%E7%A8%8E90%E5%A4%A9&rsv_t=3c9a9dpCnLVM3WcOzfo7qTVPv6g7rtgMMCMif2F6PGDB%2F4PfQTUmQFGV2ZLQ5TZ5EA&rqid=b028bce500ca07e2&rsf=e3b2737ec58ac38ac800fc88132941ea_1_15_2&rsv_dl=0_right_fyb_pchot_20811&sa=0_right_fyb_pchot_20811"><span class="col1">1.</span>中美再次暂停实施相互24%关税90天爆</a></li>
+            <li><a href="https://www.baidu.com/s?wd=C%E7%BD%97%E6%B1%82%E5%A9%9A%E4%B9%94%E6%B2%BB%E5%A8%9C%E6%88%90%E5%8A%9F%20%E4%B8%A4%E4%BA%BA%E5%B7%B2%E7%9B%B8%E6%81%8B9%E5%B9%B4&tn=baidutop10&rsv_idx=2&usm=2&ie=utf-8&rsv_pq=967f17b000adf002&oq=%E4%B8%AD%E7%BE%8E%E5%86%8D%E6%AC%A1%E6%9A%82%E5%81%9C%E5%AE%9E%E6%96%BD%E7%9B%B8%E4%BA%9224%25%E5%85%B3%E7%A8%8E90%E5%A4%A9&rsv_t=ac9fMBOWqvABr2wAW4UmHA2se0ncg2IIASzsBjA8wXKms9FvacOfEgoRKkAJD8oJlA&rqid=967f17b000adf002&rsf=e3b2737ec58ac38ac800fc88132941ea_1_15_3&rsv_dl=0_right_fyb_pchot_20811&sa=0_right_fyb_pchot_20811"><span class="col2">2.</span>C罗求婚乔治娜成功 两人已相恋9年新</a></li>
+            <li><a href="https://www.baidu.com/s?wd=%E4%B8%80%E6%9D%A1%E5%9C%B0%E9%81%93%E5%A6%82%E4%BD%95%E6%89%93%E7%A9%BF%E6%95%8C%E4%BA%BA%E9%98%B2%E7%BA%BF&tn=baidutop10&rsv_idx=2&usm=2&ie=utf-8&rsv_pq=b028bce500ca07e2&oq=%E4%B8%AD%E7%BE%8E%E5%86%8D%E6%AC%A1%E6%9A%82%E5%81%9C%E5%AE%9E%E6%96%BD%E7%9B%B8%E4%BA%9224%25%E5%85%B3%E7%A8%8E90%E5%A4%A9&rsv_t=a5d7y%2BxdQwsT4bWbH3rA3OitujnKXkKqCGhYw%2BbVl24VdsMXTQTiGu5P84yYc%2BEjwg&rqid=b028bce500ca07e2&rsf=e3b2737ec58ac38ac800fc88132941ea_1_15_4&rsv_dl=0_right_fyb_pchot_20811&sa=0_right_fyb_pchot_20811"><span class="col3">3.</span>一条地道如何打穿敌人防线</a></li>
+            <li><a href="https://www.baidu.com/s?wd=%E7%89%B9%E6%9C%97%E6%99%AE%E5%AE%A3%E5%B8%83%E5%8D%8E%E7%9B%9B%E9%A1%BF%E7%89%B9%E5%8C%BA%E8%BF%9B%E5%85%A5%E7%B4%A7%E6%80%A5%E7%8A%B6%E6%80%81&tn=baidutop10&rsv_idx=2&usm=2&ie=utf-8&rsv_pq=b4c131dc01e25506&oq=%E4%B8%AD%E7%BE%8E%E5%86%8D%E6%AC%A1%E6%9A%82%E5%81%9C%E5%AE%9E%E6%96%BD%E7%9B%B8%E4%BA%9224%25%E5%85%B3%E7%A8%8E90%E5%A4%A9&rsv_t=1b53VbB2JKD55OW9SqbxzWz3P6VqlQiPEW7QcYCNXwjh24%2F08kC%2B948wBPXt0ydBDQ&rqid=b4c131dc01e25506&rsf=a230d2d34807beb63ee92d2916d406cb_1_15_5&rsv_dl=0_right_fyb_pchot_20811&sa=0_right_fyb_pchot_20811"><span>4.</span>特朗普宣布华盛顿特区进入紧急状态新</a></li>
+            <li><a href="https://www.baidu.com/s?wd=%E6%97%A5%E6%9C%AC%E4%BE%B5%E9%97%AF%E9%A2%86%E6%B5%B7%E4%B8%AD%E6%96%B9%E5%8F%91%E5%B0%84%E7%82%AE%E5%BC%B9%EF%BC%9F%E5%AE%98%E6%96%B9%E5%9B%9E%E5%BA%94&tn=baidutop10&rsv_idx=2&usm=4&ie=utf-8&rsv_pq=967f17b000ae3640&oq=%E7%89%B9%E6%9C%97%E6%99%AE%E5%AE%A3%E5%B8%83%E5%8D%8E%E7%9B%9B%E9%A1%BF%E7%89%B9%E5%8C%BA%E8%BF%9B%E5%85%A5%E7%B4%A7%E6%80%A5%E7%8A%B6%E6%80%81&rsv_t=e48eX7HoAJM7hqJZ6gq1PqlrkbUM8SntdC5MayXM%2BeG0JcuiiQdbG2UomXhgYwUnwQ&rqid=967f17b000ae3640&rsf=a230d2d34807beb63ee92d2916d406cb_1_15_6&rsv_dl=0_right_fyb_pchot_20811&sa=0_right_fyb_pchot_20811"><span>5.</span>日本侵闯领海中方发射炮弹？官方回应</a></li>
+            <li><a href="https://www.baidu.com/s?wd=%E7%BD%91%E8%AD%A6%E5%8F%8C%E7%AE%A1%E9%BD%90%E4%B8%8B%E6%B2%BB%E7%90%86%E7%9B%B4%E6%92%AD%E4%B9%B1%E8%B1%A1&tn=baidutop10&rsv_idx=2&usm=3&ie=utf-8&rsv_pq=821b396701daba8f&oq=%E6%97%A5%E6%9C%AC%E4%BE%B5%E9%97%AF%E9%A2%86%E6%B5%B7%E4%B8%AD%E6%96%B9%E5%8F%91%E5%B0%84%E7%82%AE%E5%BC%B9%3F%E5%AE%98%E6%96%B9%E5%9B%9E%E5%BA%94&rsv_t=e4fdvv4hsHGpSKf3FWlJXt3Uxniu7dah%2B9bl8dxBhbV63qm8QoTENGVxpyu8sGJGuQ&rqid=821b396701daba8f&rsf=cd00df69fc3d8653c4054f324ca2a33a_1_15_7&rsv_dl=0_right_fyb_pchot_20811&sa=0_right_fyb_pchot_20811"><span>6.</span>网警双管齐下治理直播乱象新</a></li>
+            <li><a href="https://www.baidu.com/s?wd=%E8%83%96%E4%B8%9C%E6%9D%A5%E8%B4%A7%E8%BD%A6%E5%8F%B8%E6%9C%BA%E4%BC%91%E6%81%AF%E5%AE%A4%E6%9B%9D%E5%85%89&tn=baidutop10&rsv_idx=2&usm=3&ie=utf-8&rsv_pq=821b396701daba8f&oq=%E6%97%A5%E6%9C%AC%E4%BE%B5%E9%97%AF%E9%A2%86%E6%B5%B7%E4%B8%AD%E6%96%B9%E5%8F%91%E5%B0%84%E7%82%AE%E5%BC%B9%3F%E5%AE%98%E6%96%B9%E5%9B%9E%E5%BA%94&rsv_t=e4fdvv4hsHGpSKf3FWlJXt3Uxniu7dah%2B9bl8dxBhbV63qm8QoTENGVxpyu8sGJGuQ&rqid=821b396701daba8f&rsf=cd00df69fc3d8653c4054f324ca2a33a_1_15_8&rsv_dl=0_right_fyb_pchot_20811&sa=0_right_fyb_pchot_20811"><span>7.</span>胖东来货车司机休息室曝光</a></li>
+            <li><a href="https://www.baidu.com/s?wd=%E5%B7%B2%E6%9C%89%E5%A4%9A%E4%BD%8D%E3%80%8A%E4%B8%AD%E5%9B%BD%E5%A5%BD%E5%A3%B0%E9%9F%B3%E3%80%8B%E6%AD%8C%E6%89%8B%E5%9B%A0%E7%97%85%E7%A6%BB%E4%B8%96&tn=baidutop10&rsv_idx=2&usm=3&ie=utf-8&rsv_pq=821b396701daba8f&oq=%E6%97%A5%E6%9C%AC%E4%BE%B5%E9%97%AF%E9%A2%86%E6%B5%B7%E4%B8%AD%E6%96%B9%E5%8F%91%E5%B0%84%E7%82%AE%E5%BC%B9%3F%E5%AE%98%E6%96%B9%E5%9B%9E%E5%BA%94&rsv_t=e4fdvv4hsHGpSKf3FWlJXt3Uxniu7dah%2B9bl8dxBhbV63qm8QoTENGVxpyu8sGJGuQ&rqid=821b396701daba8f&rsf=cd00df69fc3d8653c4054f324ca2a33a_1_15_9&rsv_dl=0_right_fyb_pchot_20811&sa=0_right_fyb_pchot_20811"><span>8.</span>已有多位《中国好声音》歌手因病离世</a></li>
+        </ul>
+    </div>
+    </section>
+</body>
+</html>
